@@ -1,0 +1,25 @@
+{
+  "name": "triplicate",
+  "productName": "Triplicate",
+  "version": "0.2.0",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/varunnikam/Biomathica-triplicate.git" },
+  "description": "Plan a lab experiment before you start: controls, independent samples, plate layout and the right test.",
+  "license": "Apache-2.0",
+  "author": "Biomathica",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test 'test/*.test.js'",
+    "test:app": "node test/desktop.check.js",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0", "playwright-core": "^1.50.0" },
+  "build": {
+    "appId": "com.biomathica.triplicate",
+    "files": ["app/**", "desktop/**", "LICENSE", "NOTICE"],
+    "electronLanguages": ["en-US"],
+    "win": { "target": ["nsis", "zip"], "icon": "desktop/icon.png" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "Triplicate-Setup-${version}.${ext}" }
+  }
+}

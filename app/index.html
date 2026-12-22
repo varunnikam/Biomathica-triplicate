@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Triplicate</title>
+<meta name="description" content="Plan a lab experiment before you start: controls, independent samples, plate layout and the right test. Free, open source, works offline.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/triplicate.css">
+</head>
+<body>
+<header>
+  <h1>Triplicate</h1>
+  <input id="title" aria-label="Name of this plan" placeholder="Name this plan" autocomplete="off" maxlength="80">
+  <div class="actions"><button type="button" data-do="new">New</button><button type="button" data-do="open">Open</button><button type="button" data-do="save">Save</button><button type="button" data-do="print">Print</button><button type="button" data-do="contact">Contact us</button></div>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<main>
+  <form id="form" aria-label="Your experiment" autocomplete="off"></form>
+  <section id="bench" aria-label="Plate layout">
+    <div class="benchtop">
+      <div id="plates" role="tablist" aria-label="Plates"></div>
+      <div class="actions" id="plateActions"><button type="button" data-do="shuffle">Shuffle</button><button type="button" data-do="csv">Save layout (CSV)</button></div>
+    </div>
+    <div id="plate"></div>
+    <p id="well" aria-live="polite"></p>
+    <ul id="key" aria-label="Colour key"></ul>
+    <p id="summary"></p>
+  </section>
+  <section id="review" aria-label="Review of your plan">
+    <div id="verdict"></div>
+    <div id="fixes"></div>
+    <div id="controls"></div>
+    <div id="test"></div>
+    <div id="methods"></div>
+  </section>
+</main>
+<dialog id="contact" aria-labelledby="contactTitle">
+  <h2 id="contactTitle">Contact us</h2>
+  <p>Found a mistake, or missing something? Write to us and tell us which method you were planning.</p>
+  <p class="address">contact@biomathica.com</p>
+  <div class="actions"><a class="button" id="mail">Write an email</a><button type="button" data-do="copyAddress">Copy address</button><button type="button" data-do="closeContact">Close</button></div>
+</dialog>
+<p id="toast" role="status" hidden></p>
+<div id="sheet" aria-hidden="true"></div>
+<noscript><p>Triplicate needs JavaScript.</p></noscript>
+<script src="js/power.js"></script><script src="js/plan.js"></script><script src="js/draw.js"></script><script src="js/app.js"></script>
+</body>
+</html>

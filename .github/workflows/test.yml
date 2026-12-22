@@ -1,0 +1,47 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run dist
+      - run: node test/desktop.check.js dist/win-unpacked/Triplicate.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Triplicate for Windows
+          path: |
+            dist/Triplicate-Setup-*.exe
+            dist/Triplicate-*-win.zip
+          if-no-files-found: error
+  release: # publishing a release on GitHub creates its tag; this adds the downloads to it
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [rules, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Triplicate for Windows
+          path: out
+      - run: |
+          cd out && sha256sum *.exe *.zip > SHA256SUMS.txt && cd ..
+          gh release upload "$GITHUB_REF_NAME" out/* --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
